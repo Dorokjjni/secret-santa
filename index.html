@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>
 (function () {
-  var API = "https://script.google.com/macros/s/AKfycbxEiQGprr1d8SHiQOjMLvzxbzXcFx9jcyDHa_AfvFvnVslKV3kPdGIqY6cmoJ29-FFl/exec";
+  var API = "https://script.google.com/macros/s/AKfycbyg5gKNvp_5QIZNqrMYcIm2DQLxXmf6qT9wI_Qv58PPEID34YDjL6JQKWq18Fr3ZqAXWg/exec";
   function call(fn, args) {
     if (fn === "apiSound") return fetch("sounds.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (all) { return args[0] === "all" ? all : (all[args[0]] || ""); });
     if (fn === "apiMusic") return fetch("music.json").then(function (r) { if (!r.ok) throw 0; return r.json(); });
