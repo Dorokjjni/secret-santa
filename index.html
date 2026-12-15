@@ -1002,6 +1002,61 @@ var SVGNS = "http:" + String.fromCharCode(47, 47) + "www.w3.org/2000/svg";
     e_langs: "Ընտրիր մեկից երեք լեզու", e_noName: "Գրիր խաղի անունը", e_date: "Նվերների օրը պետք է լինի այսօր կամ ավելի ուշ",
     e_pair: "Ընտրիր երկու տարբեր մասնակից", e_mailQuota: "Այսօրվա նամակների սահմանաչափը սպառվել է․ փորձիր վաղը", e_shortPw: "Գաղտնաբառը պետք է լինի առնվազն 6 նիշ", e_busy: "Հիմա շատերն են միաժամանակ․ փորձիր մեկ րոպեից"
   });
+  /* email from the organiser's own Gmail; codes when the game has no email */
+  Object.assign(T.ru, {
+    codeTitle2: "Введи код", mlT: "Письма участникам", mlOff: "Скоро здесь можно будет привязать почту для писем. Пока всё работает на сайте.",
+    mlNone: "Привяжи свой Gmail — письма о жеребьёвке, новостях и коды для входа будут уходить участникам от твоего имени. Без почты всё тоже работает: участники видят всё на сайте, а забытые пароли сбрасываешь ты.",
+    mlBtn: "Отправлять письма с моего Gmail", mlNote: "Google спросит разрешение только на отправку писем. Читать твою почту сайт не сможет. Отвязать можно в любой момент.",
+    mlOn: f => `Письма уходят с твоей почты: ${f}`, mlQueued: n => `Ждут отправки: ${n}`, mlWaiting: n => `Писем ждут привязки почты: ${n}. Привяжешь — они уйдут сами.`,
+    mlPaused: "Gmail разрешает около 100 писем в день — остальные уйдут позже сами.",
+    mlRevoked: "Доступ к почте отозван в настройках Google — письма не уходят. Привяжи почту снова.", mlRelink: "Привязать снова",
+    mlUnlink: "Отвязать почту", mlUnlinkQ: "Отвязать почту? Письма перестанут уходить, всё останется на сайте.",
+    mlDrawNoMail: "Почта не привязана: писем не будет, каждый увидит, кому дарит, на сайте.",
+    recT: "Код восстановления организатора", recHint: "Сохрани его (подойдёт скриншот). Если забудешь пароль, а почта не привязана, войдёшь по нему.",
+    adPin: "Код для входа", pinShow: (n, p) => `Код для входа ${n}: ${p}. Передай его лично — действует 6 часов.`,
+    codeHintAsk: "В этой игре письма не отправляются. Попроси организатора: в разделе «Организатор» он нажмёт «Код для входа» у твоего имени и передаст тебе 6 цифр.",
+    codeHintRec: "Писем в этой игре нет. Введи 8-значный код восстановления — он в разделе «Организатор» (ты сохранял его, когда создавал игру).",
+    t_mailLinked: f => `Почта привязана: письма уходят с ${f}`, t_mailCancel: "Почта не привязана — разрешение в Google отменено", t_mailUnlinked: "Почта отвязана", t_emailSaved: "Почта изменена",
+    e_mailOff: "Отправка писем пока не настроена", e_mailScope: "В окне Google нужна галочка «Отправлять письма» — попробуй ещё раз и отметь её",
+    e_mailLinkFail: "Не получилось привязать почту — попробуй ещё раз", e_linkExpired: "Ссылка устарела — нажми «Отправлять письма с моего Gmail» ещё раз",
+    e_mailFail: "Письмо не ушло — попроси организатора дать код для входа"
+  });
+  Object.assign(T.en, {
+    codeTitle2: "Enter the code", mlT: "Emails to players", mlOff: "Soon you'll be able to link an email account here. For now everything works on the site.",
+    mlNone: "Link your Gmail: emails about the draw, news and sign-in codes will go to the players from your address. Without it everything still works: players see everything on the site, and you reset forgotten passwords.",
+    mlBtn: "Send emails from my Gmail", mlNote: "Google will only ask for permission to send emails. The site can't read your mailbox. You can unlink at any time.",
+    mlOn: f => `Emails go out from your address: ${f}`, mlQueued: n => `Waiting to be sent: ${n}`, mlWaiting: n => `Emails waiting for you to link your email: ${n}. Link it and they'll go out by themselves.`,
+    mlPaused: "Gmail allows about 100 emails a day — the rest will go out later by themselves.",
+    mlRevoked: "Access to your email was withdrawn in your Google settings — emails aren't going out. Link it again.", mlRelink: "Link again",
+    mlUnlink: "Unlink email", mlUnlinkQ: "Unlink your email? Emails will stop; everything stays on the site.",
+    mlDrawNoMail: "Email isn't linked: no emails will go out, everyone will see who they gift on the site.",
+    recT: "Organiser's recovery code", recHint: "Save it (a screenshot will do). If you forget your password and no email is linked, you'll sign in with it.",
+    adPin: "Sign-in code", pinShow: (n, p) => `Sign-in code for ${n}: ${p}. Pass it on in person — valid for 6 hours.`,
+    codeHintAsk: "This game doesn't send emails. Ask the organiser: in the “Organiser” section they'll press “Sign-in code” next to your name and give you 6 digits.",
+    codeHintRec: "This game has no emails. Enter your 8-digit recovery code — it's in the “Organiser” section (you saved it when you created the game).",
+    t_mailLinked: f => `Email linked: emails go out from ${f}`, t_mailCancel: "Email not linked — the permission in Google was cancelled", t_mailUnlinked: "Email unlinked", t_emailSaved: "Email changed",
+    e_mailOff: "Sending emails isn't set up yet", e_mailScope: "Google's window needs the “Send email” box ticked — try again and tick it",
+    e_mailLinkFail: "Couldn't link the email — please try again", e_linkExpired: "The link has expired — press “Send emails from my Gmail” again",
+    e_mailFail: "The email didn't go out — ask the organiser for a sign-in code"
+  });
+  Object.assign(T.hy, {
+    codeTitle2: "Մուտքագրիր կոդը", mlT: "Նամակներ մասնակիցներին", mlOff: "Շուտով այստեղ կկարողանաս կապել փոստը նամակների համար։ Առայժմ ամեն ինչ աշխատում է կայքում։",
+    mlNone: "Կապիր քո Gmail-ը․ վիճակահանության և նորությունների նամակներն ու մուտքի կոդերը մասնակիցներին կուղարկվեն քո հասցեից։ Առանց փոստի էլ ամեն ինչ աշխատում է․ մասնակիցներն ամեն ինչ տեսնում են կայքում, իսկ մոռացված գաղտնաբառերը վերականգնում ես դու։",
+    mlBtn: "Ուղարկել նամակներն իմ Gmail-ից", mlNote: "Google-ը թույլտվություն կխնդրի միայն նամակներ ուղարկելու համար։ Կայքը չի կարող կարդալ քո փոստը։ Կապը կարող ես անջատել ցանկացած պահի։",
+    mlOn: f => `Նամակներն ուղարկվում են քո փոստից՝ ${f}`, mlQueued: n => `Սպասում են ուղարկման՝ ${n}`, mlWaiting: n => `Փոստի կապակցմանն սպասող նամակներ՝ ${n}։ Կապես՝ կուղարկվեն ինքնաբերաբար։`,
+    mlPaused: "Gmail-ը թույլ է տալիս օրական մոտ 100 նամակ․ մնացածը կուղարկվեն ավելի ուշ՝ ինքնաբերաբար։",
+    mlRevoked: "Փոստի հասանելիությունը չեղարկվել է Google-ի կարգավորումներում․ նամակները չեն ուղարկվում։ Կապիր փոստը նորից։", mlRelink: "Կապել նորից",
+    mlUnlink: "Անջատել փոստը", mlUnlinkQ: "Անջատե՞լ փոստը։ Նամակներն այլևս չեն ուղարկվի, ամեն ինչ կմնա կայքում։",
+    mlDrawNoMail: "Փոստը կապված չէ․ նամակներ չեն լինի, յուրաքանչյուրը կայքում կտեսնի, թե ում է նվեր տալիս։",
+    recT: "Կազմակերպչի վերականգնման կոդը", recHint: "Պահպանիր այն (սքրինշոթն էլ կանի)։ Եթե մոռանաս գաղտնաբառը, իսկ փոստը կապված չլինի, կմտնես դրանով։",
+    adPin: "Մուտքի կոդ", pinShow: (n, p) => `${n}-ի մուտքի կոդը՝ ${p}։ Փոխանցիր անձամբ․ գործում է 6 ժամ։`,
+    codeHintAsk: "Այս խաղում նամակներ չեն ուղարկվում։ Խնդրիր կազմակերպչին․ «Կազմակերպիչ» բաժնում նա կսեղմի «Մուտքի կոդ»՝ քո անվան կողքին, և քեզ կփոխանցի 6 թվանշան։",
+    codeHintRec: "Այս խաղում նամակներ չկան։ Մուտքագրիր 8-նիշանոց վերականգնման կոդը․ այն «Կազմակերպիչ» բաժնում է (պահպանել էիր խաղը ստեղծելիս)։",
+    t_mailLinked: f => `Փոստը կապված է․ նամակներն ուղարկվում են ${f} հասցեից`, t_mailCancel: "Փոստը չկապվեց․ թույլտվությունը Google-ում չեղարկվեց", t_mailUnlinked: "Փոստն անջատված է", t_emailSaved: "Էլ. փոստը փոխված է",
+    e_mailOff: "Նամակների ուղարկումը դեռ կարգավորված չէ", e_mailScope: "Google-ի պատուհանում պետք է նշել «Ուղարկել նամակներ»․ փորձիր նորից և նշիր այն",
+    e_mailLinkFail: "Չհաջողվեց կապել փոստը․ փորձիր նորից", e_linkExpired: "Հղումը հնացել է․ նորից սեղմիր «Ուղարկել նամակներն իմ Gmail-ից»",
+    e_mailFail: "Նամակը չուղարկվեց․ խնդրիր կազմակերպչին մուտքի կոդ տալ"
+  });
 
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
   let LANG = store.get("santa-lang");
@@ -1916,18 +1971,18 @@ var SVGNS = "http:" + String.fromCharCode(47, 47) + "www.w3.org/2000/svg";
       const em = h("input", { id: "a-email3", type: "email", autocomplete: "email", spellcheck: "false" }); em.value = S.av.email;
       wrap.append(h("h3", { style: "margin:0", text: t("forgotTitle") }), h("p", { class: "hint", text: t("forgotHint") }),
         h("form", { onsubmit: e => { e.preventDefault(); const mail = em.value.trim().toLowerCase(); if (!EMAIL_RE.test(mail)) return toast(t("e_email"));
-            S.av.email = mail; busy(async () => { await api("apiRequestCode", G.code, { email: mail }); S.av.view = "code"; toast(t("t_codeSent")); }); } },
+            S.av.email = mail; busy(async () => { S.av.noMail = ""; try { await api("apiRequestCode", G.code, { email: mail }); toast(t("t_codeSent")); } catch (x) { const c = errCode(x); if (c !== "noMail" && c !== "noMailAdmin") throw x; S.av.noMail = c; } S.av.view = "code"; }); } },
           h("label", { for: "a-email3" }, t("email"), em),
           h("div", { class: "btns" }, h("button", { class: "btn", type: "submit", disabled: dis, text: t("sendCode") }),
             h("button", { class: "btn ghost", type: "button", onclick: () => { S.av.view = "signin"; renderAuth(); }, text: t("back") }))));
     }
     if (v === "code") {
-      const c = h("input", { id: "a-code", class: "code-input", inputmode: "numeric", autocomplete: "one-time-code", maxlength: 6, placeholder: "••••••" });
-      wrap.append(h("h3", { style: "margin:0", text: t("codeTitle") }), h("p", { class: "hint", text: t("codeHint", S.av.email) }),
+      const c = h("input", { id: "a-code", class: "code-input", inputmode: "numeric", autocomplete: "one-time-code", maxlength: 9, placeholder: "••••••" });
+      wrap.append(h("h3", { style: "margin:0", text: t(S.av.noMail ? "codeTitle2" : "codeTitle") }), h("p", { class: "hint", text: S.av.noMail ? t(S.av.noMail === "noMailAdmin" ? "codeHintRec" : "codeHintAsk") : t("codeHint", S.av.email) }),
         h("form", { onsubmit: e => { e.preventDefault(); busy(async () => { const r = await api("apiVerifyCode", G.code, { email: S.av.email, code: c.value }); S.av.resetToken = r.resetToken; S.av.view = "choice"; }); } },
           h("label", { for: "a-code" }, t("code"), c),
           h("div", { class: "btns" }, h("button", { class: "btn", type: "submit", disabled: dis, text: t("checkCode") }),
-            h("button", { class: "btn ghost", type: "button", disabled: dis, onclick: () => busy(async () => { await api("apiRequestCode", G.code, { email: S.av.email }); toast(t("t_codeSent")); }), text: t("resend") }))));
+            !S.av.noMail && h("button", { class: "btn ghost", type: "button", disabled: dis, onclick: () => busy(async () => { await api("apiRequestCode", G.code, { email: S.av.email }); toast(t("t_codeSent")); }), text: t("resend") }))));
       setTimeout(() => c.focus(), 0);
     }
     if (v === "choice") {
@@ -2197,7 +2252,7 @@ var SVGNS = "http:" + String.fromCharCode(47, 47) + "www.w3.org/2000/svg";
       h("form", { onsubmit: e => { e.preventDefault(); const v = inp.value.trim().toLowerCase();
           if (!EMAIL_OK.test(v)) return toast(t("e_email"));
           if (v === m.email) return toast(t("e_sameEmail"));
-          busy(async () => { try { await api("apiEmailChange", S.token, v); S.newEmail = v; S.emailStep = 2; toast(t("t_codeSent")); }
+          busy(async () => { try { const r = await api("apiEmailChange", S.token, v); if (r && r.state) { applyState(r.state); S.emailStep = 0; toast(t("t_emailSaved")); renderPanel(); } else { S.newEmail = v; S.emailStep = 2; toast(t("t_codeSent")); } }
             catch (x) { if (errCode(x) === "auth") { toastErr(x); signOut(); return; } fail(x); } }); } },
         h("label", { for: "emNew" }, t("mailNew"), inp),
         h("div", { class: "btns" }, h("button", { class: "btn", type: "submit", disabled: S.busy, text: t("sendCode") }),
@@ -2217,7 +2272,7 @@ var SVGNS = "http:" + String.fromCharCode(47, 47) + "www.w3.org/2000/svg";
   }
   function admin(op, x, okMsg) {
     return busy(async () => {
-      try { applyState(await api("apiAdmin", S.token, op, x || {})); S.confirm = null; if (op === "settings") { S.adLangs = null; applyLang(); } okMsg && toast(okMsg); }
+      try { const st = await api("apiAdmin", S.token, op, x || {}); if (st.admin && st.admin.resetPin) S.pin = st.admin.resetPin; applyState(st); S.confirm = null; if (op === "settings") { S.adLangs = null; applyLang(); } okMsg && toast(okMsg); }
       catch (e) { if (errCode(e) === "auth") { toastErr(e); signOut(); return; } throw e; }
     });
   }
@@ -2244,6 +2299,7 @@ var SVGNS = "http:" + String.fromCharCode(47, 47) + "www.w3.org/2000/svg";
       onclick: () => admin(g.status === "open" ? "close" : "open") });
     const drawPart = cf && cf.kind === "draw"
       ? h("div", { class: "status q" }, h("span", { class: "dot" }), h("div", {}, h("p", { text: g.drawn ? t("adRedrawQ", players.length) : t("adDrawQ", players.length) }),
+          !(A.mail || {}).linked && h("p", { class: "hint", text: t("mlDrawNoMail") }),
           h("div", { class: "btns" }, h("button", { class: "btn", type: "button", disabled: dis, text: t("adYes"), onclick: () => admin("draw", {}, t("t_drawn")) }), cancelBtn())))
       : h("div", { class: "btns" }, h("button", { class: "btn", type: "button", disabled: dis || players.length < 3, text: g.drawn ? t("adRedraw") : t("adDraw"),
           onclick: () => { S.confirm = { kind: "draw" }; renderAdmin(); } }), reg);
@@ -2252,6 +2308,26 @@ var SVGNS = "http:" + String.fromCharCode(47, 47) + "www.w3.org/2000/svg";
       h("p", { class: "ad-stat" }, h("strong", { text: t("adCount", players.length, g.max) }), " · " + (g.status === "open" ? t("adOpen") : t("adClosedS"))),
       players.length < 3 && h("p", { class: "hint", text: t("adNeed3") }), drawPart);
 
+    /* emails: from the organiser's own Gmail (Google's consent page, then back here), or none at all; the recovery code */
+    const M = A.mail || {};
+    const linkBtn = txt => h("button", { class: "btn", type: "button", disabled: dis, text: txt, onclick: () => busy(async () => {
+      try { location.href = await api("apiMailAuthUrl", S.token); } catch (e) { if (errCode(e) === "auth") { toastErr(e); signOut(); return; } throw e; } }) });
+    const okBox = txt => h("div", { class: "status ok" }, h("span", { class: "dot" }), h("div", {}, h("p", { text: txt })));
+    const warnBox = txt => h("div", { class: "status wait" }, h("span", { class: "dot" }), h("div", {}, h("p", { text: txt })));
+    let mailPart;
+    if (!M.can) mailPart = [h("p", { class: "hint", text: t("mlOff") })];
+    else if (M.linked) mailPart = [okBox(t("mlOn", M.from)), M.paused && h("p", { class: "hint", text: t("mlPaused") }), M.queued > 0 && h("p", { class: "hint", text: t("mlQueued", M.queued) }),
+      cf && cf.kind === "unlink"
+        ? h("div", { class: "status q" }, h("span", { class: "dot" }), h("div", {}, h("p", { text: t("mlUnlinkQ") }),
+            h("div", { class: "btns" }, h("button", { class: "btn", type: "button", disabled: dis, text: t("mlUnlink"), onclick: () => admin("mailUnlink", {}, t("t_mailUnlinked")) }), cancelBtn())))
+        : h("div", { class: "btns" }, h("button", { class: "btn ghost", type: "button", disabled: dis, text: t("mlUnlink"), onclick: () => { S.confirm = { kind: "unlink" }; renderAdmin(); } }))];
+    else if (M.error === "revoked") mailPart = [warnBox(t("mlRevoked")), M.queued > 0 && h("p", { class: "hint", text: t("mlWaiting", M.queued) }), h("div", { class: "btns" }, linkBtn(t("mlRelink")))];
+    else mailPart = [h("p", { class: "hint", text: t("mlNone") }), M.queued > 0 && h("p", { class: "hint", text: t("mlWaiting", M.queued) }),
+      h("div", { class: "btns" }, linkBtn(t("mlBtn"))), h("p", { class: "hint", text: t("mlNote") })];
+    const sM = stepN(t("mlT"), "done", ...mailPart,
+      A.recovery && h("p", { class: "ad-rec" }, t("recT") + ": ", h("strong", { text: A.recovery.replace(/^(\d{4})(\d{4})$/, "$1 $2") })),
+      A.recovery && h("p", { class: "hint", text: t("recHint") }));
+
     /* players, each with "remove" (asked once more) */
     const list = h("ul", { class: "ad-list" }, ppl.map(p => {
       const ask = cf && cf.kind === "remove" && cf.id === p.id;
@@ -2259,7 +2335,10 @@ var SVGNS = "http:" + String.fromCharCode(47, 47) + "www.w3.org/2000/svg";
         h("span", { class: "ad-n" }, h("b", { text: fullName(p) }), h("span", { class: "ad-e", text: p.email })),
         !p.plays && h("span", { class: "pill", text: t("adNoPlay") }),
         p.id === S.me.id ? h("span", { class: "pill", text: t("you") })
-          : !ask && h("button", { class: "linkbtn ad-x", type: "button", disabled: dis, text: t("adRemove"), onclick: () => { S.confirm = { kind: "remove", id: p.id }; renderAdmin(); } }),
+          : !ask && h("span", { class: "ad-acts" },
+              h("button", { class: "linkbtn ad-x", type: "button", disabled: dis, text: t("adPin"), onclick: () => admin("resetCode", { id: p.id }) }),
+              h("button", { class: "linkbtn ad-x", type: "button", disabled: dis, text: t("adRemove"), onclick: () => { S.confirm = { kind: "remove", id: p.id }; renderAdmin(); } })),
+        S.pin && S.pin.id === p.id && h("div", { class: "status ok ad-ask" }, h("span", { class: "dot" }), h("div", {}, h("p", { text: t("pinShow", fullName(p), S.pin.pin) }))),
         ask && h("div", { class: "status q ad-ask" }, h("span", { class: "dot" }), h("div", {}, h("p", { text: t("adRemoveQ", fullName(p)) }), g.drawn && h("p", { class: "hint", text: t("adRemoveHint") }),
           h("div", { class: "btns" }, h("button", { class: "btn", type: "button", disabled: dis, text: t("adRemove"), onclick: () => admin("remove", { id: p.id }) }), cancelBtn()))));
     }));
@@ -2298,7 +2377,7 @@ var SVGNS = "http:" + String.fromCharCode(47, 47) + "www.w3.org/2000/svg";
       h("label", { class: "check", for: "ad-plays" }, pl, h("span", { text: t("gPlays") })),
       h("div", { class: "btns" }, h("button", { class: "btn", type: "submit", disabled: dis, text: t("save") }))));
 
-    ad.append(s1, s2, s3, s4);
+    ad.append(s1, sM, s2, s3, s4);
     for (const id in kept) { const el = document.getElementById(id); if (el && ad.contains(el) && kept[id] !== "" && el.value !== kept[id]) el.value = kept[id]; }
   }
   function renderPanel0() {
@@ -2412,6 +2491,20 @@ var SVGNS = "http:" + String.fromCharCode(47, 47) + "www.w3.org/2000/svg";
     const d = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5), mi = Math.floor(ms % 36e5 / 6e4);
     return [t("revealIn") + ": ", h("b", { text: d ? `${d} ${t("dd")} ${hh} ${t("hh")}` : `${hh} ${t("hh")} ${mi} ${t("mi")}` })];
   }
+  /* back from Google's consent page (?code=…&state=… or ?error=…): link the organiser's Gmail, then open the game.
+     The address bar is cleaned at once, so a reload never sends the one-time code twice */
+  function mailReturn() {
+    const q = new URLSearchParams(location.search), st = q.get("state"); if (!st) return false;
+    const code = q.get("code"), gc = st.split(".")[0].toUpperCase().replace(/[^A-Z2-9]/g, "");
+    try { history.replaceState(null, "", location.pathname + (gc ? "?g=" + gc : "")); } catch (e) {}
+    G.code = gc; if (gc) store.set("santa-code", gc); S.token = gc ? store.get(tokKey()) : null;
+    (async () => {
+      if (code && !q.get("error")) { try { const r = await api("apiMailLink", st, code); toast(t("t_mailLinked", r.from)); } catch (e) { toastErr(e); } }
+      else toast(t("t_mailCancel"));
+      if (S.token) refresh(); else if (G.code) openGameAuth(); else openAuth("start");
+    })();
+    return true;
+  }
   async function refresh() {
     if (!S.token || S.busy || document.hidden || S.authOpen) return;
     try { applyState(await api("apiState", S.token), true); }   // background refresh: re-draw only if something changed
@@ -2421,7 +2514,7 @@ var SVGNS = "http:" + String.fromCharCode(47, 47) + "www.w3.org/2000/svg";
   // in the background (~1.5-3 s on Apps Script) and re-draws only if something changed
   if (S.token) try { const c = JSON.parse(store.get("santa-last") || "null");
     if (c && c.k === S.token && c.st && c.st.me) { S.sig = JSON.stringify([c.st.me, c.st.people, c.st.game, c.st.admin]); S.me = c.st.me; S.people = c.st.people; S.game = c.st.game; S.admin = c.st.admin || null; syncLangs(); renderHero(); S.loaded = true; renderAll(); } } catch (e) {}
-  if (S.token) refresh(); else if (G.code) openGameAuth(); else openAuth("start");
+  if (mailReturn()) {} else if (S.token) refresh(); else if (G.code) openGameAuth(); else openAuth("start");
   setInterval(() => { if (S.loaded) renderCounter(); }, 30000);
   setInterval(refresh, 20000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
@@ -4372,6 +4465,11 @@ html body .sheet .av-ad{grid-column:1/-1;margin-top:0}
 .ad-list .ad-ask{flex-basis:100%}
 .ad-ex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ad-ex select{flex:1 1 140px;min-width:0;font:500 17px/1.3 "Cormorant Garamond",serif;color:#3a2a18;background:rgba(255,250,235,.6);border:1px solid rgba(138,108,69,.55);border-radius:3px;padding:6px 8px}
+/* organiser: per-player actions, the recovery code */
+.ad-acts { display: inline-flex; gap: 10px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end }
+.ad-acts .ad-x { margin-left: 0 }
+.ad-rec { margin: 10px 0 2px }
+.ad-rec strong { font-size: 1.15em; letter-spacing: .08em; font-variant-numeric: tabular-nums }
 </style>
 </body>
 </html>
